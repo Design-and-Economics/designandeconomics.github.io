@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
     <title>Design and Economics</title>
     <link rel="stylesheet" href="assets/styles.css">
+    
     <link rel="stylesheet" href="https://use.typekit.net/bye7liv.css">
   </head>
   <body>
@@ -19,7 +20,10 @@
           <a href="/toolkit">Toolkit</a>
         </li>
         <li class="menu">
-          <a href="https://www.redfront.design/explorations" target="_blank">Redfront</a>
+          <a href="/resources">Resources</a>
+        </li>
+        <li class="menu">
+          <a href="https://www.redfront.design/explorations" target="_blank" rel="noopener" class="external">Redfront<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a>
         </li>
       </ul>
     </div>
@@ -42,34 +46,42 @@
 </div>
 
     </div>
-    <div class="footer">
-      <ul>
-        <li>
-            <ul>
-                <li><a href='https://designandeconomics.notion.site/1eb4251ca0394a0db303c8667a734698?v=1100029d91c04a17bb73d8ccbab1e181'>Resources on Notion.</a></li>
-                <li><a href="https://forms.gle/xFxuGD71w7dxzP3i8">Resource submission form.</a></li>
-                <li><a href="https://www.linkedin.com/groups/12986178/">Group on LinkedIn.</a></li>
-                <li></li>
-            </ul>
-        </li>
-        <li><p><form
+    <footer class="footer">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h2 class="footer-heading">Get involved</h2>
+          <ul class="footer-links">
+            <li><a href="/resources">Resources</a></li>
+            <li><a href="/resources#suggest">Suggest a resource</a></li>
+            <li><a href="https://www.linkedin.com/groups/12986178/">Group on LinkedIn</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2 class="footer-heading"><label for="bd-email">Join our mailing list</label></h2>
+          <form
             action="https://buttondown.email/api/emails/embed-subscribe/designandeconomics"
             method="post"
             target="popupwindow"
             onsubmit="window.open('https://buttondown.email/designandeconomics', 'popupwindow')"
             class="embeddable-buttondown-form"
           >
-            <p><label for="bd-email">Join our mailing list:</label></p>
-            <p><input type="email" name="email" id="bd-email" /></p>
-            
-            <p><input type="submit" value="Subscribe" /></p>
-            <p>
-            <p><a href="https://buttondown.email/refer/designandeconomics" target="_blank">Powered by Buttondown.</a></form></p></form>
-        <li>
-        <li><p>Design and Economics launched in 2021 with an unconference supported by Ravensbourne University, London.</p></li>
-        <li><p>Design and Economics has been shaped by ideas, guidance and input from Mark Simpkins, Simon Gough, Paul Sternberg, Sally Brazier, Victoria Hands, Jim Coleman, Joanna Boehnert, Tanvi Yardi, Kas Moreno Madrigal, Leonardo Gentili and Zarida Zaman.</p></li>
-      </ul>
-    </div>
+            <div class="signup-row">
+              <input type="email" name="email" id="bd-email" placeholder="Your email address" autocomplete="email" required />
+              <button type="submit">Subscribe</button>
+            </div>
+            <p class="footer-small"><a href="https://buttondown.email/refer/designandeconomics" target="_blank" rel="noopener">Powered by Buttondown</a></p>
+          </form>
+        </div>
+        <div class="footer-col">
+          <h2 class="footer-heading">About</h2>
+          <p>Design and Economics launched in 2021 with an unconference supported by Ravensbourne University, London.</p>
+        </div>
+        <div class="footer-col">
+          <h2 class="footer-heading">With thanks to</h2>
+          <p>Design and Economics has been shaped by ideas, guidance and input from Mark Simpkins, Simon Gough, Paul Sternberg, Sally Brazier, Victoria Hands, Jim Coleman, Joanna Boehnert, Tanvi Yardi, Kas Moreno Madrigal, Leonardo Gentili and Zarida Zaman.</p>
+        </div>
+      </div>
+    </footer>
     </div>
   </body>
 </html>

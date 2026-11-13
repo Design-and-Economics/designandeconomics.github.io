@@ -1,0 +1,190 @@
+---
+title: Design and Economics - Resources
+layout: home
+stylesheet: assets/toolkit.css
+wrapper_class: toolkit-page
+---
+{% assign res = site.data.resources %}
+<section class="hero">
+<p class="eyebrow">Resources</p>
+<h2 class="sub-page-copy">Books, papers and session recordings from our community.</h2>
+<p class="hero-lede">Something we should add? Send it to us and we'll include it here.</p>
+<div class="hero-actions">
+<a class="button" href="#suggest">Suggest a resource
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg>
+</a>
+<a class="text-link" href="https://designandeconomics.notion.site/Design-and-Economics-76fbcdc5b69344189530ea062455f66e">Open the full collection in Notion</a>
+</div>
+</section>
+
+{% if res and res.items.size > 0 %}
+<section class="res-tools" aria-label="Search and filter resources">
+<div class="res-search">
+<label for="res-search" class="res-label">Search</label>
+<input type="search" id="res-search" placeholder="Search by title, author or publisher" autocomplete="off">
+</div>
+{% for filter in res.filters %}{% assign fi = forloop.index0 %}
+<div class="chip-row" role="group" aria-label="Filter by {{ filter.name | escape }}">
+<span class="res-label">{{ filter.name | escape }}</span>
+<button type="button" class="chip" data-filter="{{ fi }}" data-value="" aria-pressed="true">All</button>
+{% for v in filter.values %}<button type="button" class="chip" data-filter="{{ fi }}" data-value="{{ v.slug }}" aria-pressed="false">{{ v.label | escape }}</button>
+{% endfor %}</div>
+{% endfor %}
+<p class="res-count" id="res-count" aria-live="polite">{{ res.items.size }} resources</p>
+</section>
+
+<section class="res-list">
+<div class="res-grid">
+{% for item in res.items %}
+<article class="res-card" data-search="{{ item.search | escape }}"{% for f in item.f %} data-f{{ forloop.index0 }}="{{ f }}"{% endfor %}>
+{% if item.cover != "" %}<div class="res-cover"><img src="{{ item.cover }}" alt="" loading="lazy">{% if item.video %}<span class="res-play" aria-hidden="true"></span>{% endif %}</div>{% else %}<div class="res-cover res-cover--none" aria-hidden="true"><span>{{ item.label | split: " · " | first | default: "Resource" }}</span>{% if item.video %}<span class="res-play"></span>{% endif %}</div>{% endif %}
+<div class="res-body">
+{% if item.label != "" %}<p class="res-type">{{ item.label | escape }}</p>{% endif %}
+<h3><a href="{{ item.url }}"{% if item.external %} target="_blank" rel="noopener"{% endif %}{% if item.video %} data-video="{{ item.video.embed }}" data-video-source="{{ item.video.source }}" aria-haspopup="dialog"{% endif %}>{{ item.title | escape }}</a></h3>
+{% if item.authors != "" %}<p class="res-author">{{ item.authors | escape }}</p>{% endif %}
+{% if item.meta != "" %}<p class="res-meta">{{ item.meta | escape }}</p>{% endif %}
+</div>
+</article>
+{% endfor %}
+</div>
+<div class="res-empty" id="res-none" hidden>
+<p>Nothing matches that search. Try another word or clear the filters.</p>
+</div>
+</section>
+
+<script>
+(function () {
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".res-card"));
+  var search = document.getElementById("res-search");
+  var count = document.getElementById("res-count");
+  var none = document.getElementById("res-none");
+  var active = {};
+
+  function apply() {
+    var term = (search.value || "").trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function (card) {
+      var ok = !term || card.getAttribute("data-search").indexOf(term) !== -1;
+      Object.keys(active).forEach(function (k) {
+        if (!active[k]) return;
+        var vals = (card.getAttribute("data-f" + k) || "").split("|");
+        if (vals.indexOf(active[k]) === -1) ok = false;
+      });
+      card.hidden = !ok;
+      if (ok) shown++;
+    });
+    count.textContent = shown === 1 ? "1 resource" : shown + " resources";
+    none.hidden = shown > 0;
+  }
+
+  document.querySelectorAll(".chip").forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      var k = chip.getAttribute("data-filter");
+      active[k] = chip.getAttribute("data-value");
+      document.querySelectorAll('.chip[data-filter="' + k + '"]').forEach(function (c) {
+        c.setAttribute("aria-pressed", String(c === chip));
+      });
+      apply();
+    });
+  });
+  search.addEventListener("input", apply);
+})();
+</script>
+
+<dialog class="video-dialog" id="video-dialog" aria-labelledby="video-title">
+<div class="video-frame"><iframe id="video-iframe" title="Video player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+<div class="video-bar">
+<p class="video-title" id="video-title"></p>
+<a class="video-source" id="video-source" href="#" target="_blank" rel="noopener">Watch on the original site</a>
+<button type="button" class="video-close" id="video-close" autofocus>Close</button>
+</div>
+</dialog>
+
+<script>
+(function () {
+  var dialog = document.getElementById("video-dialog");
+  if (!dialog || typeof dialog.showModal !== "function") return; // older browsers just follow the link
+  var frame = document.getElementById("video-iframe");
+  var title = document.getElementById("video-title");
+  var source = document.getElementById("video-source");
+
+  document.querySelectorAll("a[data-video]").forEach(function (link) {
+    link.addEventListener("click", function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; // let people open it in a new tab
+      e.preventDefault();
+      title.textContent = link.textContent;
+      source.href = link.getAttribute("data-video-source");
+      frame.src = link.getAttribute("data-video");
+      dialog.showModal();
+      document.getElementById("video-close").focus(); // so Escape closes it before anyone clicks into the video
+    });
+  });
+
+  function stop() { frame.src = "about:blank"; }
+  document.getElementById("video-close").addEventListener("click", function () { dialog.close(); });
+  dialog.addEventListener("close", stop);
+  dialog.addEventListener("click", function (e) { if (e.target === dialog) dialog.close(); }); // click outside the player
+})();
+</script>
+{% else %}
+<section class="res-list">
+<div class="res-empty">
+<p>The resources list is updated each time the site is built. In the meantime, you can browse the full collection on <a class="text-link" href="https://designandeconomics.notion.site/1eb4251ca0394a0db303c8667a734698?v=1100029d91c04a17bb73d8ccbab1e181">our Notion site</a>.</p>
+</div>
+</section>
+{% endif %}
+
+<section class="suggest" id="suggest">
+<div class="suggest-intro">
+<p class="eyebrow">Suggest a resource</p>
+<h2>Know a book, article, video or talk we should add?</h2>
+<p class="suggest-lede">Send it to us and we'll take a look. A title and author are enough, and a link helps.</p>
+</div>
+<!-- Sends to the Design and Economics Resource Suggestion Google Form.
+     Field names are the form's question IDs; update them if the Google Form's questions change. -->
+<form class="suggest-form" id="suggest-form" action="https://docs.google.com/forms/d/e/1FAIpQLSdoFa775ql0Jlq-v-jP2TEbycYUHX_jJic1orb5EVfYFSo__g/formResponse" method="post">
+<div class="field">
+<label for="sg-resource">Your suggestion</label>
+<textarea id="sg-resource" name="entry.1871434464" rows="4" required placeholder="Title, author, and a link if you have one"></textarea>
+</div>
+<div class="field">
+<label for="sg-email">Your email <span class="optional">(optional)</span></label>
+<input type="email" id="sg-email" name="entry.166080782" autocomplete="email" placeholder="you@example.com" aria-describedby="sg-email-hint">
+<p class="field-hint" id="sg-email-hint">Add your email if you'd like to join our mailing list.</p>
+</div>
+<div class="suggest-actions">
+<button type="submit" class="button on-red" id="sg-submit">Send suggestion</button>
+<p class="suggest-status" id="sg-status" role="status" aria-live="polite"></p>
+</div>
+</form>
+</section>
+
+<script>
+(function () {
+  var form = document.getElementById("suggest-form");
+  var status = document.getElementById("sg-status");
+  var button = document.getElementById("sg-submit");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    button.disabled = true;
+    button.textContent = "Sending…";
+    status.textContent = "";
+    status.className = "suggest-status";
+    fetch(form.action, { method: "POST", mode: "no-cors", body: new URLSearchParams(new FormData(form)) })
+      .then(function () {
+        form.reset();
+        status.textContent = "Thanks! We've received your suggestion and will take a look.";
+        status.className = "suggest-status is-ok";
+      })
+      .catch(function () {
+        status.innerHTML = "That didn't send. Please try again, or use <a href=\"https://forms.gle/xFxuGD71w7dxzP3i8\">our Google Form</a>.";
+        status.className = "suggest-status is-error";
+      })
+      .then(function () {
+        button.disabled = false;
+        button.textContent = "Send suggestion";
+      });
+  });
+})();
+</script>

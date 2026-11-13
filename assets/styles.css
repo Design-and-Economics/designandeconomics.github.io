@@ -2,6 +2,10 @@
   margin: 0;
   padding: 0;
 }
+/* Space around the outside of every page section */
+:root {
+  --gutter: clamp(1.25rem, 5vw, 5rem);
+}
 html {
   font-family: "instrument-sans-variable", sans-serif;
   font-variation-settings: "wght" 400, "wdth" 100;
@@ -16,7 +20,7 @@ a {
   text-decoration: none;
 }
 .header {
-  padding: 0.75em 2em 0.25em 2em;
+  padding: 0.75em var(--gutter) 0.25em;
   border-bottom: #ddd solid 1px;
 }
 .header a h1 {
@@ -42,10 +46,10 @@ ul.nav li a:hover {
   display: table;
 }
 .hero {
-  padding: 1em 2em;
+  padding: 1em var(--gutter);
 }
 .two-column-page {
-  padding: 1em 2em;
+  padding: 1em var(--gutter);
 }
 .two-column-page ul {
   list-style-type: none;
@@ -60,7 +64,7 @@ ul.nav li a:hover {
   display: table;
 }
 .elements {
-  padding: 4em 2em;
+  padding: 4em var(--gutter);
   background-color:#FE3938;
 }
 .elements {
@@ -102,50 +106,85 @@ p.intro {
   font-size: 1.5em;
   line-height: 1.3em;
 }
+/* Footer */
 .footer {
-  padding: 4em 2em;
+  padding: 4.5em var(--gutter) 4em;
   background-color: #000;
   color: #fff;
 }
-.footer ul {
-  list-style-type: none;
-  line-height: 1.2em;
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr 1fr 1.3fr;
+  gap: 3em;
 }
-.footer ul::after {
-  content: "";
-  clear: both;
-  display: table;
-}
-.footer ul li {
-  float: left;
-  width: 23%;
-  margin-right: 2%;
-  line-height: 1.3em;
-}
-.footer ul li ul li {
-  float: none;
-  width: 100%;
-}
-.footer ul li ul li a {
-  color: #fff;
-  border-bottom: 1px dotted;
-}
-.footer ul li ul li a:hover {
-  color: #fff;
-  border-bottom: 1px dotted #000;
+.footer-heading {
+  margin: 0 0 1em;
+  padding-bottom: 0.9em;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  font-size: 0.8em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-variation-settings: "wght" 600, "wdth" 100;
+  color: #FE3938;
 }
 .footer p {
-line-height: 1.3em;
+  line-height: 1.45em;
+  color: rgba(255, 255, 255, 0.8);
 }
-form p a {
+.footer-links {
+  list-style-type: none;
+  display: grid;
+  gap: 0.6em;
+}
+.footer a {
+  color: #fff;
+  border-bottom: 1px dotted rgba(255, 255, 255, 0.6);
+}
+.footer a:hover {
+  color: #FE3938;
+  border-bottom-color: #FE3938;
+}
+.signup-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+}
+.signup-row input[type="email"] {
+  flex: 1 1 12em;
+  min-width: 0;
+  padding: 0.7em 1.1em;
+  font: inherit;
+  color: #fff;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+}
+.signup-row input[type="email"]::placeholder { color: rgba(255, 255, 255, 0.5); }
+.signup-row button {
+  padding: 0.7em 1.3em;
+  font: inherit;
+  font-variation-settings: "wght" 600, "wdth" 100;
+  color: #fff;
+  background: #FE3938;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.signup-row button:hover { background: #fff; color: #000; }
+.footer a:focus-visible,
+.footer input:focus-visible,
+.footer button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+.footer-small {
+  margin-top: 0.9em;
   font-size: 0.8em;
-  line-height: 2em;
-  color: #fff;
-  border-bottom: 1px dotted;
 }
-form p a:hover {
-  color: #fff;
-  border-bottom: 1px dotted #FE3938;
+.footer-small a {
+  color: rgba(255, 255, 255, 0.7);
+  border-bottom-color: rgba(255, 255, 255, 0.35);
 }
 .header a h1 img {
   max-width: 2em;
@@ -217,15 +256,37 @@ form p a:hover {
     margin-right: 0;
     margin-bottom: 2em;
   }
-  .footer ul li {
-    float: none;
-    width: 100%;
-    margin-right: 0;
-    margin-bottom: 2em;
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5em 2em;
   }
+}
+@media only screen and (max-width: 600px) {
+  .footer {
+    padding: 3.5em var(--gutter) 3em;
   }
-  .footer ul li ul li {
-    margin-right: 0;
-    margin-bottom: 0;
+  .footer-grid {
+    grid-template-columns: 1fr;
   }
+}
+
+/* External link icon in the nav */
+ul.nav li a.external {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2em;
+}
+ul.nav li a.external svg {
+  width: 0.85em;
+  height: 0.85em;
+  transition: transform 0.15s ease;
+}
+ul.nav li a.external:hover svg { transform: translate(1px, -1px); }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
