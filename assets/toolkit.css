@@ -165,10 +165,9 @@
   padding: 1.75em;
 }
 .toolkit-page .contents h3 {
-  font-size: 0.85em;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin-bottom: 1em;
+  font-size: 1.1em;
+  font-variation-settings: "wght" 600, "wdth" 100;
+  margin-bottom: 0.75em;
 }
 .toolkit-page .contents ol {
   list-style: none;
@@ -183,7 +182,7 @@
   line-height: 1.4em;
 }
 .toolkit-page .contents li::before {
-  content: counter(item, decimal-leading-zero);
+  content: counter(item);
   font-variation-settings: "wght" 600, "wdth" 100;
 }
 .toolkit-page .contents li strong { display: block; font-variation-settings: "wght" 600, "wdth" 100; }
@@ -332,8 +331,7 @@
 }
 .toolkit-page .step-list span {
   color: var(--red);
-  font-size: 0.75em;
-  margin-right: 0.5em;
+  margin-right: 0.3em;
 }
 
 .toolkit-page .feature--dark .button:hover { background: #fff; color: var(--ink); }
@@ -479,11 +477,8 @@
 .toolkit-page .res-card h3 a:focus-visible { outline: none; }
 .toolkit-page .res-card:has(h3 a:focus-visible) { outline: 2px solid var(--red); outline-offset: 2px; }
 .toolkit-page .res-type {
-  font-size: 0.8em;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  font-variation-settings: "wght" 600, "wdth" 100;
-  color: var(--red);
+  font-size: 0.85em;
+  color: var(--muted);
 }
 .toolkit-page .res-author { color: var(--ink); font-size: 0.95em; line-height: 1.35em; }
 .toolkit-page .res-meta { margin-top: auto; padding-top: 0.4em; color: var(--muted); font-size: 0.85em; }
@@ -524,9 +519,7 @@
 .toolkit-page .suggest-form { display: grid; gap: 1.25em; }
 .toolkit-page .suggest-form .field { display: grid; gap: 0.5em; }
 .toolkit-page .suggest-form label:not(.check) {
-  font-size: 0.8em;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 1em;
   font-variation-settings: "wght" 600, "wdth" 100;
 }
 .toolkit-page .suggest-form input[type="email"],
@@ -667,3 +660,210 @@
 .toolkit-page .download .hero-signup input[type="email"] { border-color: transparent; }
 .toolkit-page .download .hero-signup input:focus-visible,
 .toolkit-page .download .hero-signup button:focus-visible { outline-color: var(--ink); }
+
+/* ---- Resource sections (Books, Videos, Articles, Other) ---- */
+.toolkit-page .res-list { display: grid; gap: 3.5em; }
+.toolkit-page .res-group { scroll-margin-top: 1.5em; }
+.toolkit-page .res-group-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75em;
+  margin-bottom: 1.25em;
+  padding-top: 1em;
+  border-top: 1px solid rgba(0, 0, 0, 0.15);
+}
+.toolkit-page .res-group-head h2 {
+  margin: 0;
+  font-family: gyst-variable, sans-serif;
+  font-variation-settings: "wght" 300;
+  font-weight: normal;
+  font-size: 2.25em;
+  line-height: 1.1em;
+}
+.toolkit-page .res-group-count {
+  color: var(--muted);
+  font-size: 1em;
+  font-variant-numeric: tabular-nums;
+}
+.toolkit-page .chip.jump { display: inline-flex; align-items: center; gap: 0.45em; }
+.toolkit-page .chip.jump:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+.toolkit-page .chip-count { font-size: 0.85em; opacity: 0.6; font-variant-numeric: tabular-nums; }
+@media only screen and (max-width: 600px) {
+  .toolkit-page .res-group-head h2 { font-size: 1.75em; }
+}
+
+/* ---- Front page statement: wider and a little larger on bigger screens ---- */
+@media only screen and (min-width: 1001px) {
+  .toolkit-page .hero .main-copy {
+    font-size: 4.6em;
+    padding-right: 8%;
+  }
+}
+@media only screen and (min-width: 701px) and (max-width: 1000px) {
+  .toolkit-page .hero .main-copy { font-size: 2.9em; }
+}
+
+/* ---- Front page: collage of covers in the Resources section ----
+   Two rows, half book covers and half video stills, overlapping and tilted,
+   treated as one graphic. Each cover's width follows its shape, so every row
+   fills the width exactly whatever the mix. */
+.toolkit-page .book-pile-figure { margin: 0; }
+.toolkit-page .feature-image a.book-pile {
+  display: flex;
+  flex-direction: column;
+  padding: 4em 3%; /* extra room above and below, to match the other front page sections */
+  border: 0;
+}
+.toolkit-page .pile-row {
+  display: flex;
+  align-items: center;
+  padding: 0 1.5%;
+}
+.toolkit-page .pile-row + .pile-row { margin-top: -3%; margin-left: 4%; margin-right: -2%; }
+.toolkit-page .book-pile img {
+  position: relative;
+  display: block;
+  flex: var(--ratio, 0.66) 1 0;
+  min-width: 0;
+  height: auto;
+  aspect-ratio: var(--ratio, 0.66);
+  margin: 0 -1.5%;
+  object-fit: cover;
+  border-radius: 2px;
+  box-shadow: 0 0.4em 1.1em rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(0, 0, 0, 0.06);
+  transform: translateY(var(--y, 0)) rotate(var(--tilt, 0deg));
+}
+.toolkit-page .pile-row img:nth-child(8n+1) { --tilt: -6deg; --y: 4%;  z-index: 3; }
+.toolkit-page .pile-row img:nth-child(8n+2) { --tilt: 3deg;  --y: -5%; z-index: 1; }
+.toolkit-page .pile-row img:nth-child(8n+3) { --tilt: -2deg; --y: 2%;  z-index: 4; }
+.toolkit-page .pile-row img:nth-child(8n+4) { --tilt: 5deg;  --y: 5%;  z-index: 2; }
+.toolkit-page .pile-row img:nth-child(8n+5) { --tilt: -4deg; --y: -2%; z-index: 5; }
+.toolkit-page .pile-row img:nth-child(8n+6) { --tilt: 2deg;  --y: -4%; z-index: 2; }
+.toolkit-page .pile-row img:nth-child(8n+7) { --tilt: 6deg;  --y: 4%;  z-index: 4; }
+.toolkit-page .pile-row img:nth-child(8n+8) { --tilt: -3deg; --y: -3%; z-index: 3; }
+.toolkit-page .pile-row + .pile-row img:nth-child(odd)  { --tilt: 4deg; }
+.toolkit-page .pile-row + .pile-row img:nth-child(even) { --tilt: -5deg; }
+.toolkit-page .pile-row + .pile-row img { z-index: 6; }
+.toolkit-page .feature-image a.book-pile:focus-visible { outline: 2px solid #fff; outline-offset: 6px; border-radius: 0.5em; }
+@media only screen and (max-width: 1000px) {
+  .toolkit-page .feature-image a.book-pile { padding: 2em 3%; }
+}
+
+/* Headings now open their sections directly, so they don't need space above */
+.toolkit-page .feature h2,
+.toolkit-page .download h2,
+.toolkit-page .suggest h2 { margin-top: 0; }
+.toolkit-page .hero .sub-page-copy:first-child { margin-top: 0; }
+
+/* ---- "What's in the toolkit": a contents label, like the side of a box ---- */
+.toolkit-page .kit {
+  margin-top: 2.5em;
+  padding-top: 1.25em;
+  border-top: 1px solid rgba(255, 255, 255, 0.5);
+}
+.toolkit-page .kit h3 {
+  margin-bottom: 1.1em;
+  font-size: 1.1em;
+  font-variation-settings: "wght" 600, "wdth" 100;
+}
+.toolkit-page .kit-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.4em 2em;
+  max-width: 30em;
+}
+.toolkit-page .kit-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35em;
+  font-size: 1.1em;
+  line-height: 1.2em;
+  font-variation-settings: "wght" 600, "wdth" 100;
+}
+.toolkit-page .kit-count {
+  flex: 0 0 auto;
+  min-width: 1.15em;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-family: gyst-variable, sans-serif;
+  font-variation-settings: "wght" 300;
+  font-weight: normal;
+  font-size: 3em;
+  line-height: 1;
+}
+@media only screen and (max-width: 420px) {
+  .toolkit-page .kit-list { grid-template-columns: 1fr; gap: 0.9em; }
+}
+
+/* ---- Toolkit contents: a small picture of each part above its count ---- */
+.toolkit-page .kit-list { gap: 2em 2em; max-width: 34em; }
+.toolkit-page .kit-list li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  column-gap: 0.35em;
+}
+.toolkit-page .kit-visual {
+  grid-column: 1 / -1;
+  position: relative;
+  display: block;
+  height: 6em;
+  margin-bottom: 0.6em;
+  font-size: 1rem;
+}
+
+.toolkit-page .kit-list .kit-count { min-width: 0; text-align: left; }
+
+/* Drivers, models and canvas: photos of the real pieces */
+.toolkit-page .kit-visual img {
+  display: block;
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: left bottom;
+  filter: drop-shadow(0 0.3em 0.5em rgba(0, 0, 0, 0.2));
+}
+
+/* Framing questions: the six shapes from the slide sit flat on the red */
+.toolkit-page .kit-visual--questions img { filter: none; }
+
+/* ---- Download section: wider text column, smaller gap to the photo ---- */
+.toolkit-page .download-inner { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 3em; }
+.toolkit-page .download-lede { max-width: 34em; }
+.toolkit-page .download .kit-list { max-width: none; }
+@media only screen and (max-width: 1000px) {
+  .toolkit-page .download-inner { grid-template-columns: 1fr; gap: 2.5em; }
+}
+
+/* ---- Kit list: picture on the left, count and name beside it ---- */
+.toolkit-page .download-inner { gap: 2em; }
+.toolkit-page .kit-list { gap: 1.5em 1.5em; }
+.toolkit-page .kit-list li {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+.toolkit-page .kit-visual {
+  flex: 0 0 7.5em;
+  width: 7.5em;
+  height: 5em;
+  margin: 0;
+}
+.toolkit-page .kit-visual img { object-position: center; margin: 0 auto; }
+.toolkit-page .kit-label {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: 0.35em;
+}
+/* Columns only as wide as their content, so the pairs sit close together */
+.toolkit-page .download .kit-list {
+  grid-template-columns: repeat(2, minmax(0, max-content));
+  justify-content: start;
+  column-gap: 2.5em;
+}
+@media only screen and (max-width: 420px) {
+  .toolkit-page .download .kit-list { grid-template-columns: 1fr; }
+}

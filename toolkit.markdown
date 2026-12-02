@@ -6,7 +6,6 @@ wrapper_class: toolkit-page
 ---
 <section class="hero hero-split">
 <div class="hero-text">
-<p class="eyebrow">The Design and Economics Toolkit</p>
 <h2 class="sub-page-copy">We’re developing a toolkit for exploring <span class="red">economic interventions</span>.</h2>
 <p class="hero-lede">We’ll be releasing the downloadable version soon with a physical kit to follow.</p>
 <div class="hero-actions">
@@ -30,20 +29,17 @@ wrapper_class: toolkit-page
 <ol class="tool-grid">
 <li class="tool">
 <img src="assets/images/drivers-fan.png" alt="The Drivers cards fanned out, with Productivity on top">
-<span class="tool-number">01</span>
-<h3>Uncovering</h3>
+<h3><span class="red">1</span> Uncovering</h3>
 <p>Use the Drivers cards to surface the forces shaping today's economy, from productivity and competition to financialisation and monopoly.</p>
 </li>
 <li class="tool">
 <img src="assets/images/questions.jpg" alt="The Reframing questions slide">
-<span class="tool-number">02</span>
-<h3>Reframing</h3>
+<h3><span class="red">2</span> Reframing</h3>
 <p>Explore alternative economic models and identify actions to take in response.</p>
 </li>
 <li class="tool">
 <img src="assets/images/challenging.jpg" alt="The Scoping canvas">
-<span class="tool-number">03</span>
-<h3>Acting</h3>
+<h3><span class="red">3</span> Acting</h3>
 <p>Explore how actions might work individually or collectively and how disruptive they might be.</p>
 </li>
 </ol>
@@ -57,7 +53,6 @@ wrapper_class: toolkit-page
 <section class="download" id="download">
 <div class="download-inner">
 <div>
-<p class="eyebrow">Coming soon</p>
 <h2>The toolkit is on its way</h2>
 <p class="download-lede">We'll be releasing the downloadable version soon, with a physical kit to follow. Join the mailing list and we'll let you know as soon as it's ready.</p>
 <form class="hero-signup embeddable-buttondown-form" action="https://buttondown.email/api/emails/embed-subscribe/designandeconomics" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.email/designandeconomics', 'popupwindow')">
@@ -67,13 +62,14 @@ wrapper_class: toolkit-page
 </form>
 <p class="download-meta">In the meantime, join the conversation in our <a href="https://www.linkedin.com/groups/12986178/">LinkedIn group</a>.</p>
 <!-- When the zip is ready: swap the form above for a download button linking to assets/downloads/design-and-economics-toolkit.zip -->
-<div class="contents">
+<div class="kit">
 <h3>What's in the toolkit</h3>
-<ol>
-<li><span><strong>Uncovering</strong>The Drivers cards, for surfacing what shapes today's economy.</span></li>
-<li><span><strong>Reframing</strong>Alternative economic models and the actions they suggest.</span></li>
-<li><span><strong>Acting</strong>A canvas for testing how actions work alone or together, and how disruptive they could be.</span></li>
-</ol>
+<ul class="kit-list">
+<li><span class="kit-visual kit-visual--drivers"><img src="assets/images/drivers-fan.png" alt="" loading="lazy"></span><span class="kit-label"><span class="kit-count">12</span> Drivers Cards</span></li>
+<li><span class="kit-visual kit-visual--questions"><img src="assets/images/questions.png" alt="" loading="lazy"></span><span class="kit-label"><span class="kit-count">6</span> Framing Questions</span></li>
+<li><span class="kit-visual kit-visual--models"><img src="assets/images/models-fan.png" alt="" loading="lazy"></span><span class="kit-label"><span class="kit-count">24</span> Alternative Models</span></li>
+<li><span class="kit-visual kit-visual--canvas"><img src="assets/images/scope-canvas.png" alt="" loading="lazy"></span><span class="kit-label"><span class="kit-count">1</span> Scope Canvas</span></li>
+</ul>
 </div>
 </div>
 <figure class="download-photo">
