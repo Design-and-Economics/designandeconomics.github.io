@@ -1,5 +1,6 @@
 ---
-layout: page
+layout: home
+published: false # leftover Minima theme placeholder; safe to delete
 title: About
 permalink: /about/
 ---

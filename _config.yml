@@ -28,7 +28,6 @@ twitter_username: economicsdesign
 github_username:  jekyll
 
 # Build settings
-theme: minima
 plugins:
   - jekyll-feed
 

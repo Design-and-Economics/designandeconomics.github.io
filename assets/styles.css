@@ -2,6 +2,10 @@
   margin: 0;
   padding: 0;
 }
+/* Anything marked hidden stays hidden, even if a later rule sets display (e.g. the resource cards, which use flex) */
+[hidden] {
+  display: none !important;
+}
 /* Space around the outside of every page section */
 :root {
   --gutter: clamp(1.25rem, 5vw, 5rem);
@@ -121,11 +125,9 @@ p.intro {
   margin: 0 0 1em;
   padding-bottom: 0.9em;
   border-bottom: 1px solid rgba(255, 255, 255, 0.25);
-  font-size: 0.8em;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 1em;
   font-variation-settings: "wght" 600, "wdth" 100;
-  color: #FE3938;
+  color: #fff;
 }
 .footer p {
   line-height: 1.45em;

@@ -4,14 +4,16 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
     <title>{{ page.title }}</title>
-    <link rel="stylesheet" href="assets/styles.css">
-    {% if page.stylesheet %}<link rel="stylesheet" href="{{ page.stylesheet }}">{% endif %}
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="stylesheet" href="/assets/styles.css">
+    {% if page.stylesheet %}<link rel="stylesheet" href="/{{ page.stylesheet }}">{% endif %}
     <link rel="stylesheet" href="https://use.typekit.net/bye7liv.css">
   </head>
   <body>
     <div id="wrapper"{% if page.wrapper_class %} class="{{ page.wrapper_class }}"{% endif %}>
     <div class="header">
-      <a href="/" class="site-title"><h1><img src="assets/images/logo.png" alt="Design and Economics logo" /></h1></a>
+      <a href="/" class="site-title"><h1><img src="/assets/images/logo.png" alt="Design and Economics logo" /></h1></a>
       <ul class="nav">
         <li class="menu">
           <a href="/">Home</a>

@@ -9,12 +9,11 @@ wrapper_class: toolkit-page
 </div>
 <section class="feature feature--dark" id="toolkit">
 <div class="feature-text">
-<p class="eyebrow">The toolkit</p>
 <h2>We’re developing a toolkit for exploring economic interventions.</h2>
 <ol class="step-list">
-<li><span>01</span>Uncovering</li>
-<li><span>02</span>Reframing</li>
-<li><span>03</span>Acting</li>
+<li><span>1</span>Uncovering</li>
+<li><span>2</span>Reframing</li>
+<li><span>3</span>Acting</li>
 </ol>
 <div class="hero-actions">
 <form class="hero-signup embeddable-buttondown-form" action="https://buttondown.email/api/emails/embed-subscribe/designandeconomics" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.email/designandeconomics', 'popupwindow')">
@@ -31,7 +30,6 @@ wrapper_class: toolkit-page
 </section>
 <section class="feature feature--red feature--flip" id="resources">
 <div class="feature-text">
-<p class="eyebrow">Resources</p>
 <h2>A curated library of books, videos and other materials.</h2>
 <p class="feature-lede">If you have relevant reading, viewing or listening to share, please send it to&nbsp;us.</p>
 <div class="hero-actions">
@@ -42,13 +40,23 @@ Browse the resources
 <a class="text-link" href="/resources#suggest">Suggest a resource</a>
 </div>
 </div>
+{% assign book_covers = site.data.resources.book_covers %}
+{% if book_covers and book_covers.size >= 4 %}
+<figure class="feature-image book-pile-figure">
+{% assign half = book_covers.size | plus: 1 | divided_by: 2 %}
+<a class="book-pile" href="/resources#books" aria-label="Browse the books in our resources library">
+<span class="pile-row">{% for c in book_covers limit: half %}<img src="{{ c.src }}" alt="" loading="lazy" style="--ratio: {{ c.ratio }}">{% endfor %}</span>
+<span class="pile-row">{% for c in book_covers offset: half %}<img src="{{ c.src }}" alt="" loading="lazy" style="--ratio: {{ c.ratio }}">{% endfor %}</span>
+</a>
+</figure>
+{% else %}
 <figure class="feature-image screenshot">
 <a href="/resources"><img src="assets/images/resources.png" alt="Screenshot of a Miro board about design and economics" loading="lazy"></a>
 </figure>
+{% endif %}
 </section>
 <section class="feature feature--paper" id="community">
 <div class="feature-text">
-<p class="eyebrow">Community</p>
 <h2>Connect with the Design and Economics community.</h2>
 <p class="feature-lede">Join the Design and Economics Group on LinkedIn for discussions and resource sharing.</p>
 <div class="hero-actions">

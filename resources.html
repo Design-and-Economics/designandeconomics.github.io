@@ -6,36 +6,36 @@ wrapper_class: toolkit-page
 ---
 {% assign res = site.data.resources %}
 <section class="hero">
-<p class="eyebrow">Resources</p>
 <h2 class="sub-page-copy">Books, papers and session recordings from our community.</h2>
 <p class="hero-lede">Something we should add? Send it to us and we'll include it here.</p>
 <div class="hero-actions">
 <a class="button" href="#suggest">Suggest a resource
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg>
 </a>
-<a class="text-link" href="https://designandeconomics.notion.site/Design-and-Economics-76fbcdc5b69344189530ea062455f66e">Open the full collection in Notion</a>
 </div>
 </section>
 
 {% if res and res.items.size > 0 %}
 <section class="res-tools" aria-label="Search and filter resources">
 <div class="res-search">
-<label for="res-search" class="res-label">Search</label>
+<label for="res-search" class="visually-hidden">Search resources</label>
 <input type="search" id="res-search" placeholder="Search by title, author or publisher" autocomplete="off">
 </div>
-{% for filter in res.filters %}{% assign fi = forloop.index0 %}
-<div class="chip-row" role="group" aria-label="Filter by {{ filter.name | escape }}">
-<span class="res-label">{{ filter.name | escape }}</span>
-<button type="button" class="chip" data-filter="{{ fi }}" data-value="" aria-pressed="true">All</button>
-{% for v in filter.values %}<button type="button" class="chip" data-filter="{{ fi }}" data-value="{{ v.slug }}" aria-pressed="false">{{ v.label | escape }}</button>
-{% endfor %}</div>
-{% endfor %}
+{% if res.groups %}<nav class="chip-row" aria-label="Jump to a section">
+{% for g in res.groups %}<a class="chip jump" href="#{{ g.slug }}">{{ g.name }} <span class="chip-count" data-jump-count="{{ g.slug }}">{{ g.count }}</span></a>
+{% endfor %}</nav>{% endif %}
 <p class="res-count" id="res-count" aria-live="polite">{{ res.items.size }} resources</p>
 </section>
 
 <section class="res-list">
+{% for g in res.groups %}{% assign group_items = res.items | where: "group", g.name %}
+<section class="res-group" id="{{ g.slug }}" aria-labelledby="{{ g.slug }}-title">
+<div class="res-group-head">
+<h2 id="{{ g.slug }}-title">{{ g.name }}</h2>
+<span class="res-group-count" data-group-count="{{ g.slug }}">{{ group_items.size }}</span>
+</div>
 <div class="res-grid">
-{% for item in res.items %}
+{% for item in group_items %}
 <article class="res-card" data-search="{{ item.search | escape }}"{% for f in item.f %} data-f{{ forloop.index0 }}="{{ f }}"{% endfor %}>
 {% if item.cover != "" %}<div class="res-cover"><img src="{{ item.cover }}" alt="" loading="lazy">{% if item.video %}<span class="res-play" aria-hidden="true"></span>{% endif %}</div>{% else %}<div class="res-cover res-cover--none" aria-hidden="true"><span>{{ item.label | split: " · " | first | default: "Resource" }}</span>{% if item.video %}<span class="res-play"></span>{% endif %}</div>{% endif %}
 <div class="res-body">
@@ -47,6 +47,8 @@ wrapper_class: toolkit-page
 </article>
 {% endfor %}
 </div>
+</section>
+{% endfor %}
 <div class="res-empty" id="res-none" hidden>
 <p>Nothing matches that search. Try another word or clear the filters.</p>
 </div>
@@ -73,11 +75,19 @@ wrapper_class: toolkit-page
       card.hidden = !ok;
       if (ok) shown++;
     });
+    document.querySelectorAll(".res-group").forEach(function (group) {
+      var n = group.querySelectorAll(".res-card:not([hidden])").length;
+      group.hidden = n === 0;
+      var label = group.querySelector("[data-group-count]");
+      if (label) label.textContent = n;
+      var jump = document.querySelector('[data-jump-count="' + group.id + '"]');
+      if (jump) { jump.textContent = n; jump.parentNode.hidden = n === 0; }
+    });
     count.textContent = shown === 1 ? "1 resource" : shown + " resources";
     none.hidden = shown > 0;
   }
 
-  document.querySelectorAll(".chip").forEach(function (chip) {
+  document.querySelectorAll(".chip[data-filter]").forEach(function (chip) {
     chip.addEventListener("click", function () {
       var k = chip.getAttribute("data-filter");
       active[k] = chip.getAttribute("data-value");
@@ -136,7 +146,6 @@ wrapper_class: toolkit-page
 
 <section class="suggest" id="suggest">
 <div class="suggest-intro">
-<p class="eyebrow">Suggest a resource</p>
 <h2>Know a book, article, video or talk we should add?</h2>
 <p class="suggest-lede">Send it to us and we'll take a look. A title and author are enough, and a link helps.</p>
 </div>

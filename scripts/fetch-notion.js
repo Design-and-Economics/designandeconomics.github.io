@@ -31,6 +31,15 @@ const COLUMNS = {
 const COLLECTIONS = {
   de2021: "2021 unconference",
 };
+
+// Sections on the resources page, in order. Each resource goes in the first
+// section that matches one of its types; anything else goes in "Other".
+const GROUPS = [
+  { name: "Books", types: ["Book"] },
+  { name: "Videos", types: ["Video"] },
+  { name: "Articles", types: ["Article", "Paper"] },
+];
+const OTHER_GROUP = "Other";
 // --------------------------------------------------------------------------
 
 const TOKEN = process.env.NOTION_TOKEN;
@@ -147,6 +156,31 @@ function coverUrl(row) {
   return src.type === "external" ? src.external.url : src.file && src.file.url;
 }
 
+// Width ÷ height of a downloaded image (PNG, JPEG, GIF or WebP), or 0 if unknown.
+function imageRatio(buf) {
+  try {
+    if (buf.slice(1, 4).toString() === "PNG") return buf.readUInt32BE(16) / buf.readUInt32BE(20);
+    if (buf.slice(0, 3).toString() === "GIF") return buf.readUInt16LE(6) / buf.readUInt16LE(8);
+    if (buf.slice(8, 12).toString() === "WEBP") {
+      const kind = buf.slice(12, 16).toString();
+      if (kind === "VP8X") return (1 + buf.readUIntLE(24, 3)) / (1 + buf.readUIntLE(27, 3));
+      if (kind === "VP8 ") return (buf.readUInt16LE(26) & 0x3fff) / (buf.readUInt16LE(28) & 0x3fff);
+      if (kind === "VP8L") { const b = buf.readUInt32LE(21); return (1 + (b & 0x3fff)) / (1 + ((b >> 14) & 0x3fff)); }
+    }
+    if (buf[0] === 0xff && buf[1] === 0xd8) { // JPEG: find the frame header
+      let i = 2;
+      while (i < buf.length) {
+        if (buf[i] !== 0xff) { i++; continue; }
+        const m = buf[i + 1];
+        if (m >= 0xc0 && m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(m)) return buf.readUInt16BE(i + 7) / buf.readUInt16BE(i + 5);
+        i += 2 + buf.readUInt16BE(i + 2);
+      }
+    }
+  } catch {}
+  return 0;
+}
+const coverRatios = new Map();
+
 async function saveCover(row) {
   const url = coverUrl(row);
   if (!url) return "";
@@ -157,11 +191,35 @@ async function saveCover(row) {
     const ext = type.includes("png") ? "png" : type.includes("webp") ? "webp" : type.includes("gif") ? "gif" : "jpg";
     if (!type.startsWith("image/")) return "";
     const name = `${row.id.replace(/-/g, "")}.${ext}`;
-    fs.writeFileSync(path.join(COVER_DIR, name), Buffer.from(await res.arrayBuffer()));
+    const buf = Buffer.from(await res.arrayBuffer());
+    fs.writeFileSync(path.join(COVER_DIR, name), buf);
+    coverRatios.set(`/assets/resource-covers/${name}`, imageRatio(buf));
     return `/assets/resource-covers/${name}`;
   } catch {
     return ""; // a missing cover never stops the build
   }
+}
+
+// Covers for the front page collage: up to 16 book covers in two rows, no repeats.
+// Only images shaped like a book cover are used, so web pages and wide photos are left out.
+function buildCollage(items, ratioOf) {
+  const books = items
+    .filter((it) => it.group === "Books" && (it.cover || "").startsWith("/assets/resource-covers/"))
+    .map((it) => ({ src: it.cover, ratio: Math.round((ratioOf(it.cover) || 0) * 100) / 100, title: it.title }))
+    .filter((c) => c.ratio >= 0.55 && c.ratio <= 0.9)
+    .slice(0, 16);
+  return books.length >= 4 ? books : []; // too few: the page shows its fallback image
+}
+
+// "node scripts/fetch-notion.js --collage-only" rebuilds just the collage from the
+// covers already downloaded, without contacting Notion.
+function rebuildCollageOnly() {
+  const data = JSON.parse(fs.readFileSync(OUT, "utf8"));
+  data.book_covers = buildCollage(data.items, (src) => {
+    try { return imageRatio(fs.readFileSync(path.join(ROOT, src))); } catch { return 0; }
+  });
+  fs.writeFileSync(OUT, JSON.stringify(data, null, 2) + "\n");
+  console.log(`Front page collage: ${data.book_covers.length} books`);
 }
 
 async function main() {
@@ -209,6 +267,7 @@ async function main() {
       video: video ? { embed: video.embed, source: video.source } : null,
       created: r.created_time,
       types,
+      group: (GROUPS.find((g) => g.types.some((t) => types.includes(t))) || { name: OTHER_GROUP }).name,
       collections,
       search: [title, ...authors, publisher, year, ...types, ...collections].join(" ").toLowerCase(),
     });
@@ -223,27 +282,38 @@ async function main() {
     const vals = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
     return { name, values: vals.map(([label, count]) => ({ label, slug: slug(label), count })) };
   };
-  const filters = [filterFrom("Type", "types"), filterFrom("Collection", "collections")].filter((f) => f.values.length);
+  // Types are shown as sections and there are no extra filter buttons on the page.
+  // To bring back a "Collection" filter: [filterFrom("Collection", "collections")].filter((f) => f.values.length)
+  const filters = [];
+  const groups = GROUPS.map((g) => g.name).concat(OTHER_GROUP)
+    .map((name) => ({ name, slug: slug(name), count: items.filter((it) => it.group === name).length }))
+    .filter((g) => g.count > 0);
 
   // The page's filter script matches cards on these slugs.
   for (const it of items) {
-    it.f = [it.types.map(slug).join("|"), it.collections.map(slug).join("|")];
+    it.f = [it.collections.map(slug).join("|")];
     delete it.types; delete it.collections; delete it.created;
   }
 
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
-  fs.writeFileSync(OUT, JSON.stringify({ generated_at: new Date().toISOString(), filters, items }, null, 2) + "\n");
+  const book_covers = buildCollage(items, (src) => coverRatios.get(src));
+
+  fs.writeFileSync(OUT, JSON.stringify({ generated_at: new Date().toISOString(), groups, filters, book_covers, items }, null, 2) + "\n");
 
   const missing = Object.entries(COLUMNS)
     .flatMap(([, v]) => (Array.isArray(v) ? v : [v]))
     .filter((c) => c !== COLUMNS.publish && !columnNames.includes(c));
   console.log(`Saved ${items.length} resources (${items.filter((i) => i.cover).length} with covers, ${items.filter((i) => i.video).length} playable videos) to _data/resources.json`);
+  console.log(`Front page collage: ${book_covers.length} books`);
+  console.log("Sections:", groups.map((g) => `${g.name} (${g.count})`).join(", "));
   console.log("Filters:", filters.map((f) => `${f.name}: ${f.values.map((v) => v.label).join(", ")}`).join(" | ") || "none");
   if (hasPublish) console.log(`Only rows with "${COLUMNS.publish}" ticked are included.`);
   if (missing.length) console.log("Columns not found in Notion (skipped):", missing.join(", "));
 }
 
-main().catch((err) => {
+if (process.argv.includes("--collage-only")) {
+  rebuildCollageOnly();
+} else main().catch((err) => {
   // Stop the build, so GitHub keeps the last good version of the site live
   // rather than publishing an empty resources page.
   console.error("Could not fetch resources from Notion:", err.message);
