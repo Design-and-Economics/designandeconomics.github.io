@@ -1,0 +1,209 @@
+{
+  "_about": "Used once by scripts/notion-update.js. 'synopses' fills the Synopsis column of rows that already exist (matched by Name). 'suggestions' are new resources, added with Status set to Suggested so they stay off the site until you change it.",
+  "synopses": {
+    "Economics: The User’s Guide": "A jargon-free introduction to economics that sets out the different schools of economic thought and shows that economics is a set of contested ideas, not a single science with all the answers.",
+    "The Three Economies an Introduction – Interested in Proprioception and Strange Problems": "Jabe Bloom introduces his three economies of differentiation, scope and scale as a way to see how organisations create value, and where design and platform work fit in.",
+    "Decolonising Economics": "An organisation working to make the economy more racially just, challenging the colonial roots of economic thinking and supporting movements that are building fairer alternatives.",
+    "Sacred Economics: Money, Gift, and Society in the Age of Transition": "Traces the history of money from gift economies to modern capitalism, and argues for an economy built on gift, community and care for the living world.",
+    "How I built a toaster – from scratch": "Designer Thomas Thwaites tries to build a simple electric toaster from scratch, from mining the ore onwards, revealing how much hidden global industry sits behind everyday products.",
+    "Performative Dynamics in Designerly Economics": "A book chapter on designerly economics: how design practice helps perform and shape economic life, rather than simply responding to it.",
+    "Economies of Design": "Guy Julier examines how design is bound up with today's economy, from policy and finance to the everyday work of designers, and what that means for design's role in society.",
+    "Design. A Business Case – Thinking, Leading and Managing by Design": "A 2021 unconference session with the authors of Design: A Business Case on how thinking, leading and managing by design creates value for organisations.",
+    "Existing and Emerging Political Economies of Design": "Joanna Boehnert maps the economic systems that shape design practice today, and the emerging alternatives that could change what design is for.",
+    "Circling the Diamond – imagining sustainable design thinking": "Alastair Somerville reimagines the Double Diamond design process with sustainability built in, asking what a more circular way of designing could look like.",
+    "#commonize: Using commonized design to create a post-capitalist economy": "Justin Sacks explores commonised design: using shared, open design practices to help build a post-capitalist economy.",
+    "Mapping the Territory: The visual fields of Economics and Design": "John V Willshire compares the visual languages of economics and design, and what each field's diagrams and maps reveal and leave out.",
+    "Resources and Externalities in digital design": "Gauthier Roussilhe looks at the material resources and environmental costs behind digital design, costs that rarely show up in a product's price.",
+    "Making debt pay in public sector service design": "Dan Howarth and Vicky Teinaki discuss how public sector service design deals with debt, and how designing debt services well can work for both people and government.",
+    "Designing for Liberation in Solidarity Economy Circuits (hosted by Frederick van Amstel)": "Frederick van Amstel discusses design for liberation within solidarity economy networks, where cooperatives and communities organise and trade outside conventional markets.",
+    "Pluriversal Design: Perspectives from Ainu Mosir": "Xanat Vargas Meza shares perspectives on pluriversal design from Ainu Mosir, the homeland of the Indigenous Ainu people in what is now northern Japan.",
+    "How designers get to become economic agents and can bring that agency into community and change": "Gill Wildman explores how designers can see themselves as economic agents, and take that agency into communities and change work.",
+    "Questioning just and equitable resource access in circular economies": "Isaac Ortega Alvarado asks who gets access to resources in circular economies, and how circular approaches can be made just and equitable.",
+    "Design, housing transitions and the Social and Solidarity Economy": "Adrià Garcia i Mateu explores how design and the social and solidarity economy can support transitions in housing.",
+    "Ainu Design: Past and Present": "Maki Sekine and Xanat Vargas Meza introduce Ainu design traditions and how they carry on in contemporary practice.",
+    "Spatial reasoning and economic space": "Stuart Curran explores how spatial reasoning can help us picture and navigate economic ideas, treating the economy as a space we can map.",
+    "The Hermetic Bank Card": "James Richards uses the humble bank card as a lens on how financial products hide the systems that sit behind them.",
+    "Counter-Framing the New Economy": "Sharon Prendeville and Pandora Syperek question how the 'new economy' is framed, and offer counter-framings from design and curatorial practice.",
+    "The failure of trust in designing our systems": "Julia Petretta explores how a breakdown of trust affects the systems we design, and what designers can do about it.",
+    "Beyond Tinkering – the Future of Social Innovation": "Tommy Hutchinson argues that social innovation needs to move beyond small fixes and tackle the systems behind social problems.",
+    "Design Education + Economics": "Elise Hodson discusses bringing economics into design education, so designers understand the economic systems their work shapes.",
+    "The Agile Body – The Occupational Context of Neoliberalist Design (hosted by John Knight)": "John Knight examines designers' working conditions under neoliberalism, and how agile ways of working shape designers' bodies and lives.",
+    "‘You can’t pay cash here’: how our newly cashless society harms the most vulnerable | Money | The Guardian": "A Guardian report on how the rapid move away from cash during the pandemic shut out people who rely on it, such as older people and those without bank accounts.",
+    "Debt: The First 5000 Years": "An anthropological history of debt, showing that credit came before coins and barter, and that debt has shaped morality, power and social relations for thousands of years.",
+    "Capital in the Twenty First Century": "Uses centuries of data to show that when returns on capital outpace economic growth, wealth concentrates, and argues for measures such as a global tax on wealth.",
+    "Reading Marx": "David Harvey's free lecture series guides you chapter by chapter through Marx's Capital, Volume 1, alongside his companion book.",
+    "Introducing the Amsterdam City Doughnut | Kate Raworth": "Kate Raworth explains how Amsterdam turned the Doughnut into a city portrait to guide its recovery from the pandemic, and how other places can do the same.",
+    "Anthropocene Economics and Design: Heterodox Economics for Design Transitions": "Joanna Boehnert shows how mainstream economics discounts nature, care and other undervalued work, and how heterodox economics can help designers work towards sustainable transitions.",
+    "Ecocene Design Economies: Three Ecologies of Systems Transitions": "Joanna Boehnert looks at how design can support transitions to ecologically viable economies across three linked ecologies: environmental, social and mental.",
+    "Design, Ecology, Politics: Towards the Ecocene": "Argues that design is political and shaped by economic and ecological systems, and sets out an approach to design grounded in ecological literacy and systems thinking.",
+    "Seeing Like a State: How Certain Schemes to Improve the Human Condition Have Failed": "Shows how grand state schemes, from scientific forestry to planned cities and collective farms, failed by imposing simplified plans and ignoring local, practical knowledge.",
+    "Elinor Ostrom's 8 Principles for Managing A Commmons | On the Commons": "A short guide to Elinor Ostrom's eight principles for how communities can manage shared resources well, without top-down control or privatisation.",
+    "A festival on economy, without the economists - Features - Metropolis M": "A Metropolis M feature on a festival that explored the economy through artists and designers rather than economists.",
+    "Who Gets What — and Why: The New Economics of Matchmaking and Market Design": "Nobel-winning economist Alvin Roth explains market design, from kidney exchanges to school places, showing how markets can be deliberately designed to work better.",
+    "The Value of Everything: Making and Taking in the Global Economy": "Mariana Mazzucato argues that we have confused value extraction with value creation, and that reforming capitalism starts with rethinking where wealth really comes from.",
+    "A Simpler Way": "Short essays and photographs that draw on living systems and self-organisation to rethink how organisations and the people in them work together.",
+    "Design for the Real World: Human Ecology and Social Change": "Victor Papanek's classic call for socially and ecologically responsible design, and a sharp critique of design that serves waste and consumption.",
+    "Design When Everybody Designs": "Ezio Manzini shows how people and communities are already redesigning how they live, and how professional designers can support this kind of social innovation.",
+    "Doughnut Economics: Seven Ways to Think Like a 21st-Century Economist": "Proposes replacing endless GDP growth with a 'doughnut': meeting everyone's needs without overshooting the planet's limits, through seven ways to rethink economics.",
+    "How to Thrive in the Next Economy": "John Thackara gathers grassroots projects from around the world, in food, water, health and more, that point towards a more sustainable, regenerative economy.",
+    "In the bubble: designing in a complex world": "John Thackara argues that design should focus less on making more stuff and more on the complex systems we live in, and the social and ecological effects of technology.",
+    "Small Is Beautiful: A Study of Economics As If People Mattered": "E.F. Schumacher's classic critique of growth at all costs, arguing for human-scale technology and an economics that treats people and nature as more than inputs.",
+    "The World We Made": "Jonathon Porritt imagines looking back from 2050 at how the world reached a sustainable future, mixing fiction with real technology and policy."
+  },
+  "suggestions": [
+    {
+      "Name": "Designs for the Pluriverse: Radical Interdependence, Autonomy, and the Making of Worlds",
+      "Link": "https://www.dukeupress.edu/Designs-for-the-Pluriverse",
+      "Author(s)": "Escobar, A.",
+      "Publisher": "Duke University Press",
+      "Year": "2018",
+      "Format": "Book",
+      "Synopsis": "Anthropologist Arturo Escobar argues that design makes worlds, and calls for design rooted in relationality, autonomy and justice rather than in a single, growth-driven modern world."
+    },
+    {
+      "Name": "Design Justice: Community-Led Practices to Build the Worlds We Need",
+      "Link": "https://library.oapen.org/bitstream/20.500.12657/43542/1/external_content.pdf",
+      "Author(s)": "Costanza-Chock, S.",
+      "Publisher": "MIT Press",
+      "Year": "2020",
+      "Format": "Book",
+      "Synopsis": "Explores design led by marginalised communities that challenges, rather than reproduces, structural inequality. The open-access edition is free to read online."
+    },
+    {
+      "Name": "Take Back the Economy: An Ethical Guide for Transforming Our Communities",
+      "Link": "https://muse.jhu.edu/book/24905",
+      "Author(s)": "Gibson-Graham, J.K., Cameron, J., Healy, S.",
+      "Publisher": "University of Minnesota Press",
+      "Year": "2013",
+      "Format": "Book",
+      "Synopsis": "A practical guide, full of exercises and examples, to reframing the economy as something we shape every day, and to building ethical economies in our own communities."
+    },
+    {
+      "Name": "Foundational Economy: The Infrastructure of Everyday Life",
+      "Link": "https://www.manchesteruniversitypress.co.uk/9781526164681",
+      "Author(s)": "Foundational Economy Collective",
+      "Publisher": "Manchester University Press",
+      "Year": "2018",
+      "Format": "Book",
+      "Synopsis": "Argues that the pipes, cables and everyday services such as health, education and care are the foundation of a good life, and sets out how to renew them after decades of privatisation."
+    },
+    {
+      "Name": "Less is More: How Degrowth Will Save the World",
+      "Link": "https://www.penguin.co.uk/books/441772/less-is-more-by-jason-hickel/9781786091215",
+      "Author(s)": "Hickel, J.",
+      "Publisher": "William Heinemann",
+      "Year": "2020",
+      "Format": "Book",
+      "Synopsis": "Economic anthropologist Jason Hickel makes the case for degrowth: scaling back excess energy and resource use, and what a thriving economy within planetary limits could look like."
+    },
+    {
+      "Name": "A healthy economy should be designed to thrive, not grow",
+      "Link": "https://www.ted.com/talks/15537",
+      "Author(s)": "Raworth, K.",
+      "Publisher": "TED",
+      "Year": "2018",
+      "Format": "Video",
+      "Synopsis": "Kate Raworth's TED talk introducing the Doughnut: an economy that meets everyone's needs within the planet's ecological limits, regenerative and distributive by design."
+    },
+    {
+      "Name": "How do we create a better economy?",
+      "Link": "https://www.ted.com/talks/ted_ed_how_do_we_create_a_better_economy",
+      "Author(s)": "Raworth, K.",
+      "Publisher": "TED-Ed",
+      "Format": "Video",
+      "Synopsis": "A short animated lesson, narrated by Kate Raworth, on moving beyond our addiction to endless growth towards a new compass for prosperity."
+    },
+    {
+      "Name": "What is economic value, and who creates it?",
+      "Link": "https://www.ted.com/talks/mariana_mazzucato_what_is_economic_value_and_who_creates_it",
+      "Author(s)": "Mazzucato, M.",
+      "Publisher": "TED",
+      "Year": "2019",
+      "Format": "Video",
+      "Synopsis": "Mariana Mazzucato explains how economics lost sight of what value means, and why telling value creation from value extraction matters for a fairer, greener economy."
+    },
+    {
+      "Name": "Transition Design: Re-conceptualizing Whole Lifestyles",
+      "Link": "https://www.aiga.org/inspiration/talks/terry-irwin-gideon-kossoff-cameron-tonkinwise-transition-design-re",
+      "Author(s)": "Irwin, T., Kossoff, G., Tonkinwise, C.",
+      "Publisher": "AIGA",
+      "Year": "2013",
+      "Format": "Video",
+      "Synopsis": "The talk where Terry Irwin, Gideon Kossoff and Cameron Tonkinwise first proposed Transition Design: using design to help whole societies shift towards more sustainable ways of living."
+    },
+    {
+      "Name": "Mutually assured thriving: Indy Johar on the future of caring for one another",
+      "Link": "https://youtu.be/IrJVjrPsPus",
+      "Author(s)": "Johar, I.",
+      "Publisher": "Future of Good",
+      "Format": "Video",
+      "Synopsis": "Dark Matter Labs co-founder Indy Johar talks about the roots of today's interconnected crises and the institutions and economics needed for us to thrive together."
+    },
+    {
+      "Name": "Civilizational Optioneering",
+      "Link": "https://longnow.org/ideas/02026-johar/",
+      "Author(s)": "Johar, I.",
+      "Publisher": "The Long Now Foundation",
+      "Year": "2026",
+      "Format": "Video",
+      "Synopsis": "Indy Johar argues that our institutions and economic 'grammar' are built for short-term efficiency, and need redesigning to keep future options open."
+    },
+    {
+      "Name": "Transition Design: A Proposal for a New Area of Design Practice, Study, and Research",
+      "Link": "https://doi.org/10.1080/17547075.2015.1051829",
+      "Author(s)": "Irwin, T.",
+      "Publisher": "Design and Culture",
+      "Year": "2015",
+      "Format": "Paper",
+      "Synopsis": "Terry Irwin's paper setting out Transition Design as an area of design practice and research that advocates design-led societal transitions towards more sustainable futures."
+    },
+    {
+      "Name": "To survive climate change we have to transform both economics and design",
+      "Link": "https://www.weforum.org/stories/2019/04/surviving-climate-change-means-transforming-both-economics-and-design/",
+      "Author(s)": "Boehnert, J.",
+      "Publisher": "World Economic Forum",
+      "Year": "2019",
+      "Format": "Article",
+      "Synopsis": "A short, accessible article by Joanna Boehnert arguing that designers can't create sustainable ways of living at scale without a shift in what our economic systems value."
+    },
+    {
+      "Name": "Design Economy 2021: Introductory Paper",
+      "Link": "https://ualresearchonline.arts.ac.uk/id/eprint/17158/1/Design_Economy_2021_Papers_Paper_0.pdf",
+      "Author(s)": "Kimbell, L., Bailey, J., Nold, C., Kaszynska, P., Todd, J., Mazzarella, F.",
+      "Publisher": "Design Council",
+      "Year": "2021",
+      "Format": "Paper",
+      "Synopsis": "The opening paper of a Design Council study that set out to measure the social and environmental value of design, not just its economic value."
+    },
+    {
+      "Name": "Design Economy 2021: Environmental and Social Value of Design",
+      "Link": "https://www.designcouncil.org.uk/fileadmin/uploads/dc/Documents/DE21/Design_Economy_2021_Papers_Paper_1.pdf",
+      "Publisher": "Design Council",
+      "Year": "2021",
+      "Format": "Paper",
+      "Synopsis": "Proposes ways to gather data and stories on the environmental and social value of design in the UK, and reviews existing tools such as Social Return on Investment and life cycle assessment."
+    },
+    {
+      "Name": "Doughnut Economics Action Lab: Tools & Stories",
+      "Link": "https://doughnuteconomics.org/tools-and-stories",
+      "Publisher": "Doughnut Economics Action Lab",
+      "Format": "Website",
+      "Synopsis": "A free library of hundreds of workshop tools, guides and real-world stories for putting Doughnut Economics into practice in places, organisations and classrooms."
+    },
+    {
+      "Name": "Exploring Economics",
+      "Link": "https://www.exploring-economics.org/en/",
+      "Publisher": "Network for Pluralist Economics",
+      "Format": "Website",
+      "Synopsis": "A free, student-led learning platform for pluralist economics, with introductions to different schools of thought and over a thousand videos, texts and courses."
+    },
+    {
+      "Name": "The Economy 2.0",
+      "Link": "https://books.core-econ.org/",
+      "Author(s)": "The CORE Econ Team",
+      "Publisher": "CORE Econ",
+      "Format": "Book",
+      "Synopsis": "A free, open-access economics textbook that starts from real-world problems such as inequality and climate change. A good grounding in how economists think today."
+    }
+  ]
+}

@@ -40,9 +40,17 @@ wrapper_class: toolkit-page
 {% if item.cover != "" %}<div class="res-cover"><img src="{{ item.cover }}" alt="" loading="lazy">{% if item.video %}<span class="res-play" aria-hidden="true"></span>{% endif %}</div>{% else %}<div class="res-cover res-cover--none" aria-hidden="true"><span>{{ item.label | split: " · " | first | default: "Resource" }}</span>{% if item.video %}<span class="res-play"></span>{% endif %}</div>{% endif %}
 <div class="res-body">
 {% if item.label != "" %}<p class="res-type">{{ item.label | escape }}</p>{% endif %}
-<h3><a href="{{ item.url }}"{% if item.external %} target="_blank" rel="noopener"{% endif %}{% if item.video %} data-video="{{ item.video.embed }}" data-video-source="{{ item.video.source }}" aria-haspopup="dialog"{% endif %}>{{ item.title | escape }}</a></h3>
+{% capture video_attrs %}{% if item.video %} data-video="{{ item.video.embed }}" data-video-source="{{ item.video.source }}" aria-haspopup="dialog"{% endif %}{% endcapture %}
+<h3>{% if item.url != "" %}<a href="{{ item.url }}" target="_blank" rel="noopener"{{ video_attrs }}>{{ item.title | escape }}</a>{% else %}{{ item.title | escape }}{% endif %}</h3>
 {% if item.authors != "" %}<p class="res-author">{{ item.authors | escape }}</p>{% endif %}
+{% if item.synopsis and item.synopsis != "" %}<p class="res-synopsis">{{ item.synopsis | escape }}</p>{% endif %}
 {% if item.meta != "" %}<p class="res-meta">{{ item.meta | escape }}</p>{% endif %}
+{% comment %} What people can do with each resource: watch it here, read it, or find and buy the book. {% endcomment %}
+{% if item.video %}{% assign main_action = "Watch" %}{% elsif item.group == "Books" %}{% assign main_action = "About the book" %}{% elsif item.group == "Articles" %}{% assign main_action = "Read" %}{% else %}{% assign main_action = "Visit" %}{% endif %}
+{% if item.url != "" or item.buy and item.buy != "" %}<p class="res-actions">
+{% if item.url != "" %}<a class="res-action" href="{{ item.url }}" target="_blank" rel="noopener"{{ video_attrs }}>{{ main_action }}</a>{% endif %}
+{% if item.buy and item.buy != "" %}<a class="res-action" href="{{ item.buy }}" target="_blank" rel="noopener">Buy from Bookshop.org</a>{% endif %}
+</p>{% endif %}
 </div>
 </article>
 {% endfor %}
@@ -122,7 +130,8 @@ wrapper_class: toolkit-page
     link.addEventListener("click", function (e) {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; // let people open it in a new tab
       e.preventDefault();
-      title.textContent = link.textContent;
+      var card = link.closest(".res-card");
+      title.textContent = card ? card.querySelector("h3").textContent : link.textContent; // the "Watch" link shares the player
       source.href = link.getAttribute("data-video-source");
       frame.src = link.getAttribute("data-video");
       dialog.showModal();

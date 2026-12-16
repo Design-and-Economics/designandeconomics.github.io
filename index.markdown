@@ -67,6 +67,6 @@ Join the LinkedIn group
 </div>
 </div>
 <figure class="feature-image screenshot">
-<a href="https://www.linkedin.com/groups/12986178/"><img src="assets/images/community.png" alt="Screenshot of a video call about housing transitions" loading="lazy"></a>
+<a href="https://www.linkedin.com/groups/12986178/"><img src="assets/images/community.jpg" alt="The Design and Economics group on LinkedIn, with recordings of past sessions" loading="lazy"></a>
 </figure>
 </section>

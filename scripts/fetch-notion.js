@@ -25,7 +25,15 @@ const COLUMNS = {
   cover: "Cover",                    // falls back to the page's own cover image
   types: ["Format", "Tags"],         // combined into the "Type" filter
   publish: "Publish",                // optional checkbox: if it exists, only ticked rows appear
+  synopsis: ["Synopsis", "Description"], // short summary shown on each card
+  status: "Status",                  // optional: rows whose status is in HIDDEN_STATUSES stay off the site
 };
+
+// Rows with one of these statuses are drafts: they stay in Notion but don't appear on the site.
+const HIDDEN_STATUSES = ["Suggested", "Draft"];
+
+// Where the "Buy" link on each book goes. The title and first author are added to the end.
+const BOOK_SHOP_SEARCH = "https://uk.bookshop.org/search?keywords=";
 
 // Tag values that are collections rather than types, and how to label them.
 const COLLECTIONS = {
@@ -233,6 +241,9 @@ async function main() {
   const columnNames = rows[0] ? Object.keys(rows[0].properties) : [];
   const hasPublish = columnNames.includes(COLUMNS.publish) && rows[0].properties[COLUMNS.publish].type === "checkbox";
   if (hasPublish) rows = rows.filter((r) => r.properties[COLUMNS.publish].checkbox);
+  const before = rows.length;
+  rows = rows.filter((r) => !HIDDEN_STATUSES.includes(first(r.properties[COLUMNS.status])));
+  const hiddenDrafts = before - rows.length;
 
   const items = [];
   for (const r of rows) {
@@ -248,6 +259,7 @@ async function main() {
     const collections = unique(tagValues.filter((v) => COLLECTIONS[v]).map((v) => COLLECTIONS[v]));
     const publisher = first(p[COLUMNS.publisher]);
     const year = first(p[COLUMNS.year]);
+    const synopsis = COLUMNS.synopsis.map((c) => first(p[c])).find(Boolean) || "";
 
     // A video can come from the Link/URL columns, or from inside the Notion page for entries tagged Video.
     let video = COLUMNS.links.map((c) => parseVideo(first(p[c]))).find(Boolean) || null;
@@ -255,10 +267,14 @@ async function main() {
     let cover = await saveCover(r);
     if (!cover && video && video.thumb) cover = video.thumb;
 
+    const group = (GROUPS.find((g) => g.types.some((t) => types.includes(t))) || { name: OTHER_GROUP }).name;
     items.push({
       title,
-      url: link || r.public_url || r.url,
-      external: Boolean(link),
+      // Never link to Notion: use the resource's own link, or for a video the page it's hosted on.
+      url: link || (video ? video.source : ""),
+      external: Boolean(link || video),
+      synopsis,
+      buy: group === "Books" ? BOOK_SHOP_SEARCH + encodeURIComponent([title.split(":")[0], authors[0] || ""].join(" ").trim()) : "",
       authors: authors.join(", "),
       label: types.concat(collections).join(" · "),
       meta: [publisher, year].filter(Boolean).join(" · "),
@@ -267,9 +283,9 @@ async function main() {
       video: video ? { embed: video.embed, source: video.source } : null,
       created: r.created_time,
       types,
-      group: (GROUPS.find((g) => g.types.some((t) => types.includes(t))) || { name: OTHER_GROUP }).name,
+      group,
       collections,
-      search: [title, ...authors, publisher, year, ...types, ...collections].join(" ").toLowerCase(),
+      search: [title, ...authors, publisher, year, ...types, ...collections, synopsis].join(" ").toLowerCase(),
     });
   }
 
@@ -302,12 +318,15 @@ async function main() {
 
   const missing = Object.entries(COLUMNS)
     .flatMap(([, v]) => (Array.isArray(v) ? v : [v]))
-    .filter((c) => c !== COLUMNS.publish && !columnNames.includes(c));
+    .filter((c) => c !== COLUMNS.publish && c !== COLUMNS.status && !columnNames.includes(c));
   console.log(`Saved ${items.length} resources (${items.filter((i) => i.cover).length} with covers, ${items.filter((i) => i.video).length} playable videos) to _data/resources.json`);
   console.log(`Front page collage: ${book_covers.length} books`);
   console.log("Sections:", groups.map((g) => `${g.name} (${g.count})`).join(", "));
   console.log("Filters:", filters.map((f) => `${f.name}: ${f.values.map((v) => v.label).join(", ")}`).join(" | ") || "none");
   if (hasPublish) console.log(`Only rows with "${COLUMNS.publish}" ticked are included.`);
+  if (hiddenDrafts) console.log(`${hiddenDrafts} draft rows (Status: ${HIDDEN_STATUSES.join(" or ")}) left off the site.`);
+  const noSynopsis = items.filter((i) => !i.synopsis).length;
+  if (noSynopsis) console.log(`${noSynopsis} resources have no synopsis yet.`);
   if (missing.length) console.log("Columns not found in Notion (skipped):", missing.join(", "));
 }
 

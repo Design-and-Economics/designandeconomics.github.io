@@ -867,3 +867,24 @@
 @media only screen and (max-width: 420px) {
   .toolkit-page .download .kit-list { grid-template-columns: 1fr; }
 }
+
+/* ---- Resource cards: a short synopsis and what you can do with each one ---- */
+.toolkit-page .res-synopsis { margin-top: 0.35em; color: var(--ink); font-size: 0.95em; line-height: 1.5em; }
+.toolkit-page .res-card .res-meta { margin-top: 0.6em; }
+.toolkit-page .res-actions {
+  margin-top: auto;
+  padding-top: 0.9em;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em 1.25em;
+  font-size: 0.95em;
+}
+.toolkit-page .res-action {
+  position: relative; /* above the card-wide title link */
+  z-index: 1;
+  color: var(--ink);
+  font-variation-settings: "wght" 600, "wdth" 100;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.toolkit-page .res-action:hover { color: var(--red); }
