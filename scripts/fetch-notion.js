@@ -26,6 +26,7 @@ const COLUMNS = {
   types: ["Format", "Tags"],         // combined into the "Type" filter
   publish: "Publish",                // optional checkbox: if it exists, only ticked rows appear
   synopsis: ["Synopsis", "Description"], // short summary shown on each card
+  rating: ["Rating", "Stars"],       // 1 to 5: a number, or a select such as ★★★★ or "4"
   status: "Status",                  // optional: rows whose status is in HIDDEN_STATUSES stay off the site
 };
 
@@ -86,6 +87,14 @@ function values(prop) {
   }
 }
 const first = (prop) => values(prop)[0] || "";
+
+// A rating of 0 to 5 from a number ("4"), stars ("★★★★") or text ("4 stars"). 0 means unrated.
+function parseRating(v) {
+  if (!v) return 0;
+  const stars = (String(v).match(/[★⭐]/g) || []).length;
+  const n = stars || parseFloat(String(v).replace(",", "."));
+  return Number.isFinite(n) ? Math.max(0, Math.min(5, Math.round(n))) : 0;
+}
 const unique = (arr) => [...new Set(arr.map((s) => s.trim()).filter(Boolean))];
 
 // Recognise video links the site can play in its own player.
@@ -260,6 +269,7 @@ async function main() {
     const collections = unique(tagValues.filter((v) => COLLECTIONS[v]).map((v) => COLLECTIONS[v]));
     const publisher = first(p[COLUMNS.publisher]);
     const year = first(p[COLUMNS.year]);
+    const rating = parseRating(COLUMNS.rating.map((c) => first(p[c])).find(Boolean));
     const synopsis = COLUMNS.synopsis.map((c) => first(p[c])).find(Boolean) || "";
 
     // A video can come from the Link/URL columns, or from inside the Notion page for entries tagged Video.
@@ -275,6 +285,7 @@ async function main() {
       url: link || (video ? video.source : ""),
       external: Boolean(link || video),
       synopsis,
+      rating,
       buy: group === "Books" && BOOK_SHOP_SEARCH ? BOOK_SHOP_SEARCH + encodeURIComponent([title.split(":")[0], authors[0] || ""].join(" ").trim()) : "",
       authors: authors.join(", "),
       label: types.concat(collections).join(" · "),
@@ -290,8 +301,8 @@ async function main() {
     });
   }
 
-  // Newest first, then by title.
-  items.sort((a, b) => (b.created || "").localeCompare(a.created || "") || a.title.localeCompare(b.title));
+  // Highest rated first (unrated last), then newest, then by title.
+  items.sort((a, b) => b.rating - a.rating || (b.created || "").localeCompare(a.created || "") || a.title.localeCompare(b.title));
 
   const filterFrom = (name, key) => {
     const counts = new Map();
@@ -328,6 +339,8 @@ async function main() {
   if (hiddenDrafts) console.log(`${hiddenDrafts} draft rows (Status: ${HIDDEN_STATUSES.join(" or ")}) left off the site.`);
   const noSynopsis = items.filter((i) => !i.synopsis).length;
   if (noSynopsis) console.log(`${noSynopsis} resources have no synopsis yet.`);
+  const unrated = items.filter((i) => !i.rating).length;
+  if (unrated) console.log(`${unrated} resources have no rating yet (they're listed after the rated ones).`);
   if (missing.length) console.log("Columns not found in Notion (skipped):", missing.join(", "));
 }
 

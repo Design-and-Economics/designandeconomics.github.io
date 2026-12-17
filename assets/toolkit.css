@@ -888,3 +888,7 @@
   text-underline-offset: 0.2em;
 }
 .toolkit-page .res-action:hover { color: var(--red); }
+
+/* Star rating on resource cards */
+.toolkit-page .res-rating { margin-top: 0.15em; font-size: 1em; letter-spacing: 0.1em; color: #d9d4cd; line-height: 1; }
+.toolkit-page .res-rating .on { color: var(--red); }
