@@ -33,7 +33,8 @@ const COLUMNS = {
 const HIDDEN_STATUSES = ["Suggested", "Draft"];
 
 // Where the "Buy" link on each book goes. The title and first author are added to the end.
-const BOOK_SHOP_SEARCH = "https://uk.bookshop.org/search?keywords=";
+// Turned off for now (empty): put the address back, e.g. "https://uk.bookshop.org/search?keywords=", to show the links again.
+const BOOK_SHOP_SEARCH = "";
 
 // Tag values that are collections rather than types, and how to label them.
 const COLLECTIONS = {
@@ -274,7 +275,7 @@ async function main() {
       url: link || (video ? video.source : ""),
       external: Boolean(link || video),
       synopsis,
-      buy: group === "Books" ? BOOK_SHOP_SEARCH + encodeURIComponent([title.split(":")[0], authors[0] || ""].join(" ").trim()) : "",
+      buy: group === "Books" && BOOK_SHOP_SEARCH ? BOOK_SHOP_SEARCH + encodeURIComponent([title.split(":")[0], authors[0] || ""].join(" ").trim()) : "",
       authors: authors.join(", "),
       label: types.concat(collections).join(" · "),
       meta: [publisher, year].filter(Boolean).join(" · "),
