@@ -13,6 +13,32 @@
 
 const fs = require("fs");
 const path = require("path");
+const os = require("os");
+const { execSync } = require("child_process");
+
+// Covers are shrunk to this width (in pixels) and saved as WebP, so pages load quickly.
+// Cards show them at about 230px wide; this leaves room for sharp high-resolution screens.
+const COVER_WIDTH = 640;
+
+// The image library, installed on first use into a temporary folder (the build has no package.json).
+// If it can't be installed, covers are saved at full size as before.
+let sharpLib;
+function loadSharp() {
+  if (sharpLib !== undefined) return sharpLib;
+  try {
+    sharpLib = require("sharp");
+  } catch {
+    const dir = path.join(os.tmpdir(), "de-image-tools");
+    try {
+      execSync(`npm install --prefix "${dir}" sharp@0.33.5 --no-save --no-audit --no-fund --silent`, { stdio: "ignore" });
+      sharpLib = require(path.join(dir, "node_modules", "sharp"));
+    } catch {
+      console.log("Couldn't load the image library, so covers are saved at full size.");
+      sharpLib = null;
+    }
+  }
+  return sharpLib;
+}
 
 // ---- Columns in the Notion database --------------------------------------
 // Change these if you rename columns in Notion. Missing columns are skipped.
@@ -204,6 +230,7 @@ function imageRatio(buf) {
 }
 const coverRatios = new Map();
 
+let coverBytes = 0;
 async function saveCover(row) {
   const url = coverUrl(row);
   if (!url) return "";
@@ -213,9 +240,19 @@ async function saveCover(row) {
     const type = res.headers.get("content-type") || "";
     const ext = type.includes("png") ? "png" : type.includes("webp") ? "webp" : type.includes("gif") ? "gif" : "jpg";
     if (!type.startsWith("image/")) return "";
-    const name = `${row.id.replace(/-/g, "")}.${ext}`;
-    const buf = Buffer.from(await res.arrayBuffer());
+    let buf = Buffer.from(await res.arrayBuffer());
+    let name = `${row.id.replace(/-/g, "")}.${ext}`;
+    const sharp = loadSharp();
+    if (sharp) {
+      try {
+        buf = await sharp(buf).rotate().resize({ width: COVER_WIDTH, withoutEnlargement: true }).webp({ quality: 80 }).toBuffer();
+        name = `${row.id.replace(/-/g, "")}.webp`;
+      } catch {
+        // an image the library can't read is kept as it is
+      }
+    }
     fs.writeFileSync(path.join(COVER_DIR, name), buf);
+    coverBytes += buf.length;
     coverRatios.set(`/assets/resource-covers/${name}`, imageRatio(buf));
     return `/assets/resource-covers/${name}`;
   } catch {
@@ -338,6 +375,7 @@ async function main() {
   const missing = Object.entries(COLUMNS)
     .flatMap(([, v]) => (Array.isArray(v) ? v : [v]))
     .filter((c) => c !== COLUMNS.publish && c !== COLUMNS.status && !COLUMNS.rating.includes(c) && !columnNames.includes(c));
+  console.log(`Covers: ${(coverBytes / 1024 / 1024).toFixed(1)} MB in total${loadSharp() ? `, resized to ${COVER_WIDTH}px wide` : ""}.`);
   console.log(`Saved ${items.length} resources (${items.filter((i) => i.cover).length} with covers, ${items.filter((i) => i.video).length} playable videos) to _data/resources.json`);
   console.log(`Front page collage: ${book_covers.length} books`);
   console.log("Sections:", groups.map((g) => `${g.name} (${g.count})`).join(", "));
