@@ -83,6 +83,11 @@ function values(prop) {
     case "multi_select": return prop.multi_select.map((o) => o.name);
     case "date": return prop.date ? [prop.date.start.slice(0, 4)] : [];
     case "people": return prop.people.map((p) => p.name).filter(Boolean);
+    case "formula": {
+      const f = prop.formula;
+      const v = f && (f.type === "number" ? f.number : f.type === "string" ? f.string : null);
+      return v != null && v !== "" ? [String(v)] : [];
+    }
     default: return [];
   }
 }
@@ -91,7 +96,7 @@ const first = (prop) => values(prop)[0] || "";
 // A rating of 0 to 5 from a number ("4"), stars ("★★★★") or text ("4 stars"). 0 means unrated.
 function parseRating(v) {
   if (!v) return 0;
-  const stars = (String(v).match(/[★⭐]/g) || []).length;
+  const stars = (String(v).match(/[★⭐*]/g) || []).length;
   const n = stars || parseFloat(String(v).replace(",", "."));
   return Number.isFinite(n) ? Math.max(0, Math.min(5, Math.round(n))) : 0;
 }
@@ -249,6 +254,8 @@ async function main() {
 
   let rows = (await queryAll()).filter((r) => !r.archived && !r.in_trash);
   const columnNames = rows[0] ? Object.keys(rows[0].properties) : [];
+  // The rating column: one of COLUMNS.rating, or failing that any column whose name mentions rating, stars or rank.
+  const ratingColumn = COLUMNS.rating.find((c) => columnNames.includes(c)) || columnNames.find((c) => /rating|stars?\b|rank/i.test(c));
   const hasPublish = columnNames.includes(COLUMNS.publish) && rows[0].properties[COLUMNS.publish].type === "checkbox";
   if (hasPublish) rows = rows.filter((r) => r.properties[COLUMNS.publish].checkbox);
   const before = rows.length;
@@ -269,7 +276,7 @@ async function main() {
     const collections = unique(tagValues.filter((v) => COLLECTIONS[v]).map((v) => COLLECTIONS[v]));
     const publisher = first(p[COLUMNS.publisher]);
     const year = first(p[COLUMNS.year]);
-    const rating = parseRating(COLUMNS.rating.map((c) => first(p[c])).find(Boolean));
+    const rating = ratingColumn ? parseRating(first(p[ratingColumn])) : 0;
     const synopsis = COLUMNS.synopsis.map((c) => first(p[c])).find(Boolean) || "";
 
     // A video can come from the Link/URL columns, or from inside the Notion page for entries tagged Video.
@@ -330,7 +337,7 @@ async function main() {
 
   const missing = Object.entries(COLUMNS)
     .flatMap(([, v]) => (Array.isArray(v) ? v : [v]))
-    .filter((c) => c !== COLUMNS.publish && c !== COLUMNS.status && !columnNames.includes(c));
+    .filter((c) => c !== COLUMNS.publish && c !== COLUMNS.status && !COLUMNS.rating.includes(c) && !columnNames.includes(c));
   console.log(`Saved ${items.length} resources (${items.filter((i) => i.cover).length} with covers, ${items.filter((i) => i.video).length} playable videos) to _data/resources.json`);
   console.log(`Front page collage: ${book_covers.length} books`);
   console.log("Sections:", groups.map((g) => `${g.name} (${g.count})`).join(", "));
@@ -339,6 +346,7 @@ async function main() {
   if (hiddenDrafts) console.log(`${hiddenDrafts} draft rows (Status: ${HIDDEN_STATUSES.join(" or ")}) left off the site.`);
   const noSynopsis = items.filter((i) => !i.synopsis).length;
   if (noSynopsis) console.log(`${noSynopsis} resources have no synopsis yet.`);
+  console.log(ratingColumn ? `Ratings read from the "${ratingColumn}" column.` : "No rating column found in Notion (looked for Rating or Stars).");
   const unrated = items.filter((i) => !i.rating).length;
   if (unrated) console.log(`${unrated} resources have no rating yet (they're listed after the rated ones).`);
   if (missing.length) console.log("Columns not found in Notion (skipped):", missing.join(", "));
