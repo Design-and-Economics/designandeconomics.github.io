@@ -61,6 +61,7 @@
         <div class="footer-col">
           <h2 class="footer-heading">About</h2>
           <p>Design and Economics launched in 2021 with an unconference supported by Ravensbourne University, London.</p>
+          {% if site.google_analytics != "" %}<p class="footer-small"><button type="button" class="link-button" data-cookie-settings>Cookie settings</button></p>{% endif %}
         </div>
         <div class="footer-col">
           <h2 class="footer-heading">With thanks to</h2>
@@ -69,5 +70,61 @@
       </div>
     </footer>
     </div>
+    {% if site.google_analytics != "" %}
+    <!-- Google Analytics, only for visitors who accept it. Set the ID in _config.yml. -->
+    <div class="consent" id="consent" role="region" aria-label="Cookie consent" hidden>
+      <p>Can we use Google Analytics cookies to see how people use this site? We don't use them for anything else.</p>
+      <div class="consent-actions">
+        <button type="button" class="consent-accept" data-consent="granted">Accept</button>
+        <button type="button" class="consent-decline" data-consent="denied">Decline</button>
+      </div>
+    </div>
+    <script>
+    (function () {
+      var ID = "{{ site.google_analytics }}", KEY = "de-analytics-consent";
+      var banner = document.getElementById("consent");
+      function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+      function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+      function load() {
+        if (window.gtag) return;
+        var s = document.createElement("script");
+        s.async = true;
+        s.src = "https://www.googletagmanager.com/gtag/js?id=" + ID;
+        document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { dataLayer.push(arguments); };
+        gtag("js", new Date());
+        gtag("config", ID);
+      }
+      function clearCookies() { // remove Google Analytics cookies after someone declines
+        document.cookie.split(";").forEach(function (c) {
+          var name = c.split("=")[0].trim();
+          if (/^_ga/.test(name)) {
+            var host = location.hostname.replace(/^www\./, "");
+            ["", "; domain=." + host, "; domain=" + location.hostname].forEach(function (d) {
+              document.cookie = name + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/" + d;
+            });
+          }
+        });
+      }
+      var choice = get();
+      if (choice === "granted") load(); else if (!choice) banner.hidden = false;
+      banner.addEventListener("click", function (e) {
+        var v = e.target.getAttribute("data-consent");
+        if (!v) return;
+        set(v);
+        banner.hidden = true;
+        if (v === "granted") load(); else clearCookies();
+      });
+      document.querySelectorAll("[data-cookie-settings]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          if (get() === "granted") { set("denied"); clearCookies(); location.reload(); return; } // turning analytics off needs a fresh page
+          banner.hidden = false;
+          banner.querySelector(".consent-accept").focus();
+        });
+      });
+    })();
+    </script>
+    {% endif %}
   </body>
 </html>
